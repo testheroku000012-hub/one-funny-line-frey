@@ -8,5 +8,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const ENTRY =
   "I finally automated my job — now I spend eight hours a day watching the automation do it wrong faster than I ever could.";
 
+// Fail loudly rather than write an entry the gate would refuse.
+if ([...ENTRY].length < 1 || [...ENTRY].length > 200 || ENTRY.trim().length === 0) {
+  throw new Error(`entry is ${[...ENTRY].length} characters, outside the 1-200 gate`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
